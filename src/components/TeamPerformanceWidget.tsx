@@ -9,25 +9,35 @@ interface PerformanceMetric {
   bgColor: string;
 }
 
-const TeamPerformanceWidget: React.FC = () => {
+interface TeamPerformance {
+  engagement: number;
+  satisfaction: number;
+  velocity: number;
+}
+
+interface TeamPerformanceWidgetProps {
+  data?: TeamPerformance;
+}
+
+const TeamPerformanceWidget: React.FC<TeamPerformanceWidgetProps> = ({ data }) => {
   const metrics: PerformanceMetric[] = [
     {
       label: 'Engagement',
-      value: 78,
+      value: data?.engagement || 78,
       icon: <Heart className="w-5 h-5" />,
       color: 'text-pink-600',
       bgColor: 'bg-pink-100'
     },
     {
       label: 'Satisfaction',
-      value: 72,
+      value: data?.satisfaction || 72,
       icon: <Users className="w-5 h-5" />,
       color: 'text-purple-600',
       bgColor: 'bg-purple-100'
     },
     {
       label: 'Velocity',
-      value: 75,
+      value: data?.velocity || 75,
       icon: <Zap className="w-5 h-5" />,
       color: 'text-blue-600',
       bgColor: 'bg-blue-100'

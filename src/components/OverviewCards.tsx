@@ -1,5 +1,6 @@
 import React from 'react';
 import { TrendingUp, TrendingDown, Users, Activity, Heart, Zap } from 'lucide-react';
+import type { ProjectHealthData } from '../services/api';
 
 interface MetricCardProps {
   title: string;
@@ -7,6 +8,10 @@ interface MetricCardProps {
   change: string;
   isPositive: boolean;
   icon: React.ReactNode;
+}
+
+interface OverviewCardsProps {
+  data?: ProjectHealthData | null;
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, isPositive, icon }) => {
@@ -38,32 +43,32 @@ const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, isPositiv
   );
 };
 
-const OverviewCards: React.FC = () => {
+const OverviewCards: React.FC<OverviewCardsProps> = ({ data }) => {
   const metrics = [
     {
       title: 'Project Health Score',
-      value: '92',
+      value: data?.score?.toString() || '92',
       change: '+8.5%',
       isPositive: true,
       icon: <Activity className="w-6 h-6 text-green-600" />
     },
     {
       title: 'Team Velocity',
-      value: '78%',
+      value: `${data?.metrics?.velocity || 78}%`,
       change: '+12.3%',
       isPositive: true,
       icon: <Zap className="w-6 h-6 text-blue-600" />
     },
     {
       title: 'Team Engagement',
-      value: '78%',
+      value: `${data?.metrics?.teamPerformance?.engagement || 78}%`,
       change: '+5.2%',
       isPositive: true,
       icon: <Heart className="w-6 h-6 text-pink-600" />
     },
     {
       title: 'Team Satisfaction',
-      value: '72%',
+      value: `${data?.metrics?.teamPerformance?.satisfaction || 72}%`,
       change: '-3.1%',
       isPositive: false,
       icon: <Users className="w-6 h-6 text-purple-600" />

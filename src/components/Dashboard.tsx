@@ -7,6 +7,7 @@ import TeamPerformanceWidget from './TeamPerformanceWidget';
 import MilestoneProgressWidget from './MilestoneProgressWidget';
 import ProjectAnalysisSummary from './ProjectAnalysisSummary';
 import RiskAssessmentPanel from './RiskAssessmentPanel';
+import { apiService, type ProjectHealthData } from '../services/api';
 
 const CHART_VIEWS = {
   PIE: 'pie',
@@ -17,14 +18,27 @@ const CHART_VIEWS = {
 type ChartViewType = typeof CHART_VIEWS[keyof typeof CHART_VIEWS];
 
 const Dashboard: React.FC = () => {
-   const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+  const [projectData, setProjectData] = useState<ProjectHealthData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [sentimentView, setSentimentView] = useState<ChartViewType>(CHART_VIEWS.BAR);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 50000); // 50 seconds
+    const fetchProjectData = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const data = await apiService.getProjectHealth();
+        setProjectData(data);
+      } catch (err) {
+        console.error('Failed to fetch project data:', err);
+        setError('Failed to load project data');
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-    return () => clearTimeout(timer);
+    fetchProjectData();
   }, []);
 
   if (isLoading) {
@@ -33,12 +47,28 @@ const Dashboard: React.FC = () => {
         <div className="text-center">
           <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <h2 className="text-xl font-semibold text-gray-700 mb-2">Loading Dashboard...</h2>
-          <p className="text-gray-500">Please wait while we prepare your data</p>
+          <p className="text-gray-500">Please wait while we fetch your project data from the API</p>
         </div>
       </div>
     );
   }
-  const [sentimentView, setSentimentView] = useState<ChartViewType>(CHART_VIEWS.BAR);
+
+  if (error) {
+    return (
+      <div className="flex h-screen w-full bg-gray-50 items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-600 mb-4">
+            <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 className="text-xl font-semibold text-gray-700 mb-2">Failed to Load Data</h2>
+          <p className="text-gray-500 mb-4">{error}</p>
+          <p className="text-sm text-gray-400">Using fallback data for demonstration</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen w-full bg-gray-50">
@@ -46,7 +76,7 @@ const Dashboard: React.FC = () => {
         <main className="flex-1 overflow-y-auto p-6 xl:p-8 space-y-6 xl:space-y-8 w-full max-w-none dashboard-main-heading">
           {/* Overview Cards */}
           <div className="overview-cards">
-            <OverviewCards />
+            <OverviewCards data={projectData} />
           </div>
           
           {/* Charts Section */}
@@ -93,12 +123,12 @@ const Dashboard: React.FC = () => {
                   </button>
                 </div>
               </div>
-              <SentimentChart view={sentimentView} />
+              <SentimentChart view={sentimentView} data={projectData?.metrics.issueStatus} />
             </div>
 
             {/* Team Performance Widget */}
             <div className="team-performance-widget">
-              <TeamPerformanceWidget />
+              <TeamPerformanceWidget data={projectData?.metrics.teamPerformance} />
             </div>
           </div>
 
@@ -109,9 +139,9 @@ const Dashboard: React.FC = () => {
               <AlertsWidget />
             </div>
             
-            {/* Placeholder for future widget */}
+            {/* Milestone Progress Widget */}
             <div className="milestone-progress-widget">
-              <MilestoneProgressWidget />
+              <MilestoneProgressWidget data={projectData?.metrics.milestones?.[0]} />
             </div>
           </div>
 
@@ -125,7 +155,7 @@ const Dashboard: React.FC = () => {
 
           {/* Project Analysis Summary */}
           <div className="project-analysis-summary">
-            <ProjectAnalysisSummary />
+            <ProjectAnalysisSummary data={projectData} />
           </div>
           
           {/* Recent Feedback Table */}

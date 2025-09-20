@@ -1,36 +1,46 @@
 import React from 'react';
 import { Calendar, Target, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 
+interface RiskFactor {
+  id: string;
+  description: string;
+  impact: string;
+  mitigationStatus: string;
+}
+
 interface Milestone {
   title: string;
   description: string;
   status: 'GREEN' | 'YELLOW' | 'RED';
   completionPercentage: number;
   dueDate: string;
-  riskFactors: {
-    [key: string]: {
-      description: string;
-      impact: string;
-      mitigationStatus: string;
-    };
-  };
+  velocity: number;
+  riskFactors: RiskFactor[];
 }
 
-const MilestoneProgressWidget: React.FC = () => {
-  const milestone: Milestone = {
+interface MilestoneProgressWidgetProps {
+  data?: Milestone;
+}
+
+const MilestoneProgressWidget: React.FC<MilestoneProgressWidgetProps> = ({ data }) => {
+  const defaultMilestone: Milestone = {
     title: "Accessibility Milestone",
     description: "Post GA task briefs",
     status: "GREEN",
     completionPercentage: 60,
     dueDate: "2023-10-01",
-    riskFactors: {
-      risk1: {
+    velocity: 78,
+    riskFactors: [
+      {
+        id: "risk1",
         description: "Focus on Accessibility project",
         impact: "Medium",
         mitigationStatus: "NOT_STARTED"
       }
-    }
+    ]
   };
+
+  const milestone = data || defaultMilestone;
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -127,8 +137,8 @@ const MilestoneProgressWidget: React.FC = () => {
         {/* Risk Factors */}
         <div className="border-t pt-4">
           <h5 className="text-sm font-semibold text-gray-800 mb-2">Risk Factors</h5>
-          {Object.entries(milestone.riskFactors).map(([key, risk]) => (
-            <div key={key} className="bg-gray-50 rounded-lg p-3">
+          {milestone.riskFactors.map((risk) => (
+            <div key={risk.id} className="bg-gray-50 rounded-lg p-3">
               <div className="flex items-start justify-between mb-2">
                 <p className="text-sm text-gray-700">{risk.description}</p>
                 <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded">

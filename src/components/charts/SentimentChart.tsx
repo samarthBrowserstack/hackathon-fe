@@ -6,30 +6,37 @@ import {
   ResponsiveContainer, Tooltip, Legend 
 } from 'recharts';
 
-const data = [
-  { name: 'Open', value: 23, color: '#EF4444' },
-  { name: 'In Progress', value: 67, color: '#F59E0B' },
-  { name: 'Closed', value: 10, color: '#10B981' }
-];
-
-// Alternative data format for line/bar charts
-const trendData = [
-  { name: 'Mon', Open: 25, 'In Progress': 60, Closed: 15 },
-  { name: 'Tue', Open: 20, 'In Progress': 65, Closed: 15 },
-  { name: 'Wed', Open: 30, 'In Progress': 55, Closed: 15 },
-  { name: 'Thu', Open: 18, 'In Progress': 70, Closed: 12 },
-  { name: 'Fri', Open: 23, 'In Progress': 67, Closed: 10 },
-  { name: 'Sat', Open: 22, 'In Progress': 68, Closed: 10 },
-  { name: 'Sun', Open: 20, 'In Progress': 70, Closed: 10 }
-];
+interface IssueStatus {
+  open: number;
+  inProgress: number;
+  closed: number;
+}
 
 type ChartViewType = 'pie' | 'bar' | 'line';
 
 interface SentimentChartProps {
   view?: ChartViewType;
+  data?: IssueStatus;
 }
 
-const SentimentChart: React.FC<SentimentChartProps> = ({ view = 'pie' }) => {
+const SentimentChart: React.FC<SentimentChartProps> = ({ view = 'pie', data: issueData }) => {
+  const data = [
+    { name: 'Open', value: issueData?.open || 23, color: '#EF4444' },
+    { name: 'In Progress', value: issueData?.inProgress || 67, color: '#F59E0B' },
+    { name: 'Closed', value: issueData?.closed || 10, color: '#10B981' }
+  ];
+
+  // Alternative data format for line/bar charts  
+  const trendData = [
+    { name: 'Mon', Open: 25, 'In Progress': 60, Closed: 15 },
+    { name: 'Tue', Open: 20, 'In Progress': 65, Closed: 15 },
+    { name: 'Wed', Open: 30, 'In Progress': 55, Closed: 15 },
+    { name: 'Thu', Open: 18, 'In Progress': 70, Closed: 12 },
+    { name: 'Fri', Open: issueData?.open || 23, 'In Progress': issueData?.inProgress || 67, Closed: issueData?.closed || 10 },
+    { name: 'Sat', Open: 22, 'In Progress': 68, Closed: 10 },
+    { name: 'Sun', Open: 20, 'In Progress': 70, Closed: 10 }
+  ];
+
   const renderChart = () => {
     switch (view) {
       case 'bar':

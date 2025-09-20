@@ -1,5 +1,6 @@
 import React from 'react';
 import { Brain, TrendingUp, AlertCircle, CheckCircle, ArrowRight } from 'lucide-react';
+import type { ProjectHealthData } from '../services/api';
 
 interface AnalysisData {
   analysis: string;
@@ -7,8 +8,12 @@ interface AnalysisData {
   keyInsights: string[];
 }
 
-const ProjectAnalysisSummary: React.FC = () => {
-  const analysisData: AnalysisData = {
+interface ProjectAnalysisSummaryProps {
+  data?: ProjectHealthData | null;
+}
+
+const ProjectAnalysisSummary: React.FC<ProjectAnalysisSummaryProps> = ({ data }) => {
+  const defaultAnalysisData: AnalysisData = {
     analysis: "project health is currently green. The team's velocity is good, but there's a moderate risk factor associated with the Accessibility project. There are some milestones progressing. Recommendations for improvement include increasing team velocity, assessing risk mitigation status of the 'Accessibility' project milestone, and addressing the 'Accessibility' risk factor.",
     recommendations: [
       "Increase team velocity from 78% to target 85%",
@@ -22,6 +27,17 @@ const ProjectAnalysisSummary: React.FC = () => {
       "67 issues are actively in progress",
       "60% completion on Accessibility milestone"
     ]
+  };
+
+  const analysisData: AnalysisData = {
+    analysis: data?.analysis || defaultAnalysisData.analysis,
+    recommendations: data?.metrics.recommendations?.map(rec => rec.description) || defaultAnalysisData.recommendations,
+    keyInsights: data ? [
+      `Project health score is ${data.projectHealth === 'GREEN' ? 'strong' : data.projectHealth === 'YELLOW' ? 'moderate' : 'concerning'} at ${data.score}/100`,
+      `Team engagement is ${data.metrics.teamPerformance.engagement >= 75 ? 'healthy' : 'needs attention'} at ${data.metrics.teamPerformance.engagement}%`,
+      `${data.metrics.issueStatus.inProgress} issues are actively in progress`,
+      data.metrics.milestones[0] ? `${data.metrics.milestones[0].completionPercentage}% completion on ${data.metrics.milestones[0].title}` : 'No active milestones'
+    ] : defaultAnalysisData.keyInsights
   };
 
   return (
