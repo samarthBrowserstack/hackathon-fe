@@ -2,15 +2,14 @@ import React from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 
 const data = [
-  { date: 'Jan 1', positive: 65, negative: 10, neutral: 25 },
-  { date: 'Jan 8', positive: 68, negative: 12, neutral: 20 },
-  { date: 'Jan 15', positive: 72, negative: 8, neutral: 20 },
-  { date: 'Jan 22', positive: 70, negative: 15, neutral: 15 },
-  { date: 'Jan 29', positive: 75, negative: 10, neutral: 15 },
-  { date: 'Feb 5', positive: 73, negative: 12, neutral: 15 },
-  { date: 'Feb 12', positive: 78, negative: 8, neutral: 14 },
-  { date: 'Feb 19', positive: 76, negative: 11, neutral: 13 },
-  { date: 'Feb 26', positive: 80, negative: 7, neutral: 13 }
+  { date: 'Week 1', velocity: 72, engagement: 75, satisfaction: 68 },
+  { date: 'Week 2', velocity: 74, engagement: 76, satisfaction: 70 },
+  { date: 'Week 3', velocity: 76, engagement: 77, satisfaction: 69 },
+  { date: 'Week 4', velocity: 75, engagement: 78, satisfaction: 71 },
+  { date: 'Week 5', velocity: 77, engagement: 78, satisfaction: 72 },
+  { date: 'Week 6', velocity: 78, engagement: 79, satisfaction: 72 },
+  { date: 'Week 7', velocity: 79, engagement: 78, satisfaction: 73 },
+  { date: 'Week 8', velocity: 78, engagement: 78, satisfaction: 72 }
 ];
 
 const TrendChart: React.FC = () => {
@@ -41,27 +40,27 @@ const TrendChart: React.FC = () => {
           <Legend />
           <Line 
             type="monotone" 
-            dataKey="positive" 
+            dataKey="velocity" 
+            stroke="#3B82F6" 
+            strokeWidth={3}
+            dot={{ fill: '#3B82F6', strokeWidth: 2, r: 4 }}
+            name="Team Velocity"
+          />
+          <Line 
+            type="monotone" 
+            dataKey="engagement" 
             stroke="#10B981" 
             strokeWidth={3}
             dot={{ fill: '#10B981', strokeWidth: 2, r: 4 }}
-            name="Positive"
+            name="Team Engagement"
           />
           <Line 
             type="monotone" 
-            dataKey="negative" 
-            stroke="#EF4444" 
+            dataKey="satisfaction" 
+            stroke="#8B5CF6" 
             strokeWidth={3}
-            dot={{ fill: '#EF4444', strokeWidth: 2, r: 4 }}
-            name="Negative"
-          />
-          <Line 
-            type="monotone" 
-            dataKey="neutral" 
-            stroke="#6B7280" 
-            strokeWidth={3}
-            dot={{ fill: '#6B7280', strokeWidth: 2, r: 4 }}
-            name="Neutral"
+            dot={{ fill: '#8B5CF6', strokeWidth: 2, r: 4 }}
+            name="Team Satisfaction"
           />
         </LineChart>
       </ResponsiveContainer>

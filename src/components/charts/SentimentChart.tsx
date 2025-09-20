@@ -7,21 +7,20 @@ import {
 } from 'recharts';
 
 const data = [
-  { name: 'Positive', value: 65, color: '#10B981' },
-  { name: 'Neutral', value: 25, color: '#6B7280' },
-  { name: 'Negative', value: 10, color: '#EF4444' },
-  
+  { name: 'Open', value: 23, color: '#EF4444' },
+  { name: 'In Progress', value: 67, color: '#F59E0B' },
+  { name: 'Closed', value: 10, color: '#10B981' }
 ];
 
 // Alternative data format for line/bar charts
 const trendData = [
-  { name: 'Mon', Positive: 55, Neutral: 28, Negative: 17 },
-  { name: 'Tue', Positive: 60, Neutral: 32, Negative: 8 },
-  { name: 'Wed', Positive: 45, Neutral: 30, Negative: 25 },
-  { name: 'Thu', Positive: 70, Neutral: 20, Negative: 10 },
-  { name: 'Fri', Positive: 65, Neutral: 25, Negative: 10 },
-  { name: 'Sat', Positive: 75, Neutral: 20, Negative: 5 },
-  { name: 'Sun', Positive: 80, Neutral: 15, Negative: 5 }
+  { name: 'Mon', Open: 25, 'In Progress': 60, Closed: 15 },
+  { name: 'Tue', Open: 20, 'In Progress': 65, Closed: 15 },
+  { name: 'Wed', Open: 30, 'In Progress': 55, Closed: 15 },
+  { name: 'Thu', Open: 18, 'In Progress': 70, Closed: 12 },
+  { name: 'Fri', Open: 23, 'In Progress': 67, Closed: 10 },
+  { name: 'Sat', Open: 22, 'In Progress': 68, Closed: 10 },
+  { name: 'Sun', Open: 20, 'In Progress': 70, Closed: 10 }
 ];
 
 type ChartViewType = 'pie' | 'bar' | 'line';
@@ -53,9 +52,9 @@ const SentimentChart: React.FC<SentimentChartProps> = ({ view = 'pie' }) => {
                 height={36}
                 formatter={(value) => <span className="text-sm font-medium">{value}</span>}
               />
-              <Bar dataKey="Positive" fill="#10B981" radius={[4, 4, 0, 0]} maxBarSize={40} />
-              <Bar dataKey="Neutral" fill="#6B7280" radius={[4, 4, 0, 0]} maxBarSize={40} />
-              <Bar dataKey="Negative" fill="#EF4444" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              <Bar dataKey="Open" fill="#EF4444" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              <Bar dataKey="In Progress" fill="#F59E0B" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              <Bar dataKey="Closed" fill="#10B981" radius={[4, 4, 0, 0]} maxBarSize={40} />
             </BarChart>
           </ResponsiveContainer>
         );
@@ -79,9 +78,9 @@ const SentimentChart: React.FC<SentimentChartProps> = ({ view = 'pie' }) => {
                 height={36}
                 formatter={(value) => <span className="text-sm font-medium">{value}</span>}
               />
-              <Line type="monotone" dataKey="Positive" stroke="#10B981" strokeWidth={2} activeDot={{ r: 6 }} />
-              <Line type="monotone" dataKey="Neutral" stroke="#6B7280" strokeWidth={2} activeDot={{ r: 6 }} />
-              <Line type="monotone" dataKey="Negative" stroke="#EF4444" strokeWidth={2} activeDot={{ r: 6 }} />
+              <Line type="monotone" dataKey="Open" stroke="#EF4444" strokeWidth={2} activeDot={{ r: 6 }} />
+              <Line type="monotone" dataKey="In Progress" stroke="#F59E0B" strokeWidth={2} activeDot={{ r: 6 }} />
+              <Line type="monotone" dataKey="Closed" stroke="#10B981" strokeWidth={2} activeDot={{ r: 6 }} />
             </LineChart>
           </ResponsiveContainer>
         );
@@ -103,7 +102,7 @@ const SentimentChart: React.FC<SentimentChartProps> = ({ view = 'pie' }) => {
                 ))}
               </Pie>
               <Tooltip 
-                formatter={(value) => [`${value}%`, 'Percentage']}
+                formatter={(value) => [`${value}`, 'Issues']}
                 contentStyle={{
                   backgroundColor: 'white',
                   border: '1px solid #e5e7eb',

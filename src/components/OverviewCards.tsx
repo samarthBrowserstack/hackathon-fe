@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, TrendingDown, Users, MessageSquare } from 'lucide-react';
+import { TrendingUp, TrendingDown, Users, Activity, Heart, Zap } from 'lucide-react';
 
 interface MetricCardProps {
   title: string;
@@ -41,32 +41,32 @@ const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, isPositiv
 const OverviewCards: React.FC = () => {
   const metrics = [
     {
-      title: 'Overall Sentiment',
-      value: '73%',
+      title: 'Project Health Score',
+      value: '92',
+      change: '+8.5%',
+      isPositive: true,
+      icon: <Activity className="w-6 h-6 text-green-600" />
+    },
+    {
+      title: 'Team Velocity',
+      value: '78%',
+      change: '+12.3%',
+      isPositive: true,
+      icon: <Zap className="w-6 h-6 text-blue-600" />
+    },
+    {
+      title: 'Team Engagement',
+      value: '78%',
       change: '+5.2%',
       isPositive: true,
-      icon: <TrendingUp className="w-6 h-6 text-primary-600" />
+      icon: <Heart className="w-6 h-6 text-pink-600" />
     },
     {
-      title: 'Total Feedback',
-      value: '12,847',
-      change: '+12.4%',
-      isPositive: true,
-      icon: <MessageSquare className="w-6 h-6 text-primary-600" />
-    },
-    {
-      title: 'Active Customers',
-      value: '3,421',
-      change: '+8.1%',
-      isPositive: true,
-      icon: <Users className="w-6 h-6 text-primary-600" />
-    },
-    {
-      title: 'Response Rate',
-      value: '89%',
-      change: '-2.1%',
+      title: 'Team Satisfaction',
+      value: '72%',
+      change: '-3.1%',
       isPositive: false,
-      icon: <TrendingUp className="w-6 h-6 text-primary-600" />
+      icon: <Users className="w-6 h-6 text-purple-600" />
     }
   ];
 

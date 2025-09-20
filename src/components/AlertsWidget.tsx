@@ -21,30 +21,30 @@ const AlertsWidget: React.FC = () => {
   const alerts: Alert[] = [
     {
       id: '1',
-      type: 'urgent',
-      message: 'Negative sentiment spike detected in Product Quality feedback',
-      timestamp: new Date(Date.now() - 5 * 60 * 1000), // 5 minutes ago
+      type: 'warning',
+      message: 'Accessibility project risk: Medium impact - Mitigation not started',
+      timestamp: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
       isNew: true,
-      category: 'Product',
-      source: 'Sentiment Analysis'
+      category: 'Risk Factor',
+      source: 'Project Health Monitor'
     },
     {
       id: '2',
-      type: 'warning',
-      message: 'Response rate dropped by 15% this week',
+      type: 'info',
+      message: 'Accessibility Milestone at 60% completion - Due Oct 1, 2023',
       timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
       isNew: false,
-      category: 'Support',
-      source: 'Metrics'
+      category: 'Milestone',
+      source: 'Project Tracker'
     },
     {
       id: '3',
-      type: 'info',
-      message: 'New feedback integration available: Shopify Reviews',
+      type: 'urgent',
+      message: 'Team velocity assessment needed - Current: 78%, Target: 85%',
       timestamp: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
       isNew: false,
-      category: 'Integration',
-      source: 'System'
+      category: 'Performance',
+      source: 'Team Analytics'
     }
   ];
 
@@ -122,10 +122,10 @@ const AlertsWidget: React.FC = () => {
       
       <div className="mt-4 pt-4 border-t border-gray-200">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-500">AI-powered insights</span>
+          <span className="text-gray-500">Project Health Monitoring</span>
           <div className="flex items-center text-green-600">
             <TrendingUp className="w-4 h-4 mr-1" />
-            <span className="font-medium">+12% accuracy</span>
+            <span className="font-medium">Health: GREEN</span>
           </div>
         </div>
       </div>

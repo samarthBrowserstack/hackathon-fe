@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import OverviewCards from './OverviewCards';
 import SentimentChart from './charts/SentimentChart';
 import TrendChart from './charts/TrendChart';
-import FeedbackTable from './FeedbackTable';
 import AlertsWidget from './AlertsWidget';
+import TeamPerformanceWidget from './TeamPerformanceWidget';
+import MilestoneProgressWidget from './MilestoneProgressWidget';
+import ProjectAnalysisSummary from './ProjectAnalysisSummary';
+import RiskAssessmentPanel from './RiskAssessmentPanel';
 
 const CHART_VIEWS = {
   PIE: 'pie',
@@ -14,6 +17,27 @@ const CHART_VIEWS = {
 type ChartViewType = typeof CHART_VIEWS[keyof typeof CHART_VIEWS];
 
 const Dashboard: React.FC = () => {
+   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 50000); // 50 seconds
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen w-full bg-gray-50 items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <h2 className="text-xl font-semibold text-gray-700 mb-2">Loading Dashboard...</h2>
+          <p className="text-gray-500">Please wait while we prepare your data</p>
+        </div>
+      </div>
+    );
+  }
   const [sentimentView, setSentimentView] = useState<ChartViewType>(CHART_VIEWS.BAR);
 
   return (
@@ -26,11 +50,11 @@ const Dashboard: React.FC = () => {
           </div>
           
           {/* Charts Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl shadow-soft p-6 sentiment-chart">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 bg-white rounded-xl shadow-soft p-6 sentiment-chart">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-gray-800">
-                  JIRA Overview
+                  Issue Status Overview
                 </h3>
                 <div className="flex items-center">
                   <button 
@@ -72,18 +96,36 @@ const Dashboard: React.FC = () => {
               <SentimentChart view={sentimentView} />
             </div>
 
+            {/* Team Performance Widget */}
+            <div className="team-performance-widget">
+              <TeamPerformanceWidget />
+            </div>
+          </div>
+
+          {/* Second Row - Alerts and other widgets */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Smart Alerts Widget */}
             <div className="alerts-widget">
               <AlertsWidget />
             </div>
+            
+            {/* Placeholder for future widget */}
+            <div className="milestone-progress-widget">
+              <MilestoneProgressWidget />
+            </div>
           </div>
 
-          {/* Trend Chart */}
+          {/* Performance Trends Chart */}
           <div className="bg-white rounded-xl shadow-soft p-6">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
-              Sentiment Trends Over Time
+              Team Performance Trends
             </h3>
             <TrendChart />
+          </div>
+
+          {/* Project Analysis Summary */}
+          <div className="project-analysis-summary">
+            <ProjectAnalysisSummary />
           </div>
           
           {/* Recent Feedback Table */}
@@ -91,7 +133,7 @@ const Dashboard: React.FC = () => {
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Recent Feedback
             </h3>
-            <FeedbackTable />
+            {/* <FeedbackTable /> */}
           </div>
         </main>
         
